@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>204 Phishing URL Checker - Cybersecurity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Fishing hook and link logo">
+      <path d="M40 6 V34 a12 12 0 1 1 -24 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M16 34 l-6 -2 M16 34 l1 -7" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="40" cy="6" r="3.5" fill="#ffffff"/>
+      <path d="M38 44 a7 7 0 0 1 10 10 M48 40 a7 7 0 0 0 -10 -10" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <p class="kicker">Project 204 - Cybersecurity</p>
+      <h1>Phishing URL Checker</h1>
+    </div>
+  </div>
+  <p class="privacy">The link is only inspected as text. It is never opened or fetched.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="checkHeading">
+    <h2 id="checkHeading">Check a suspicious link</h2>
+    <label for="urlInput">Paste the URL (do not click the real link)</label>
+    <div class="row">
+      <input id="urlInput" type="text" spellcheck="false" autocomplete="off" placeholder="Example: https://www.example.com/login">
+      <button id="checkBtn" type="button" class="primary">Check URL</button>
+    </div>
+    <div class="samples">
+      <span>Try a sample:</span>
+      <button type="button" class="sample" data-url="https://www.google.com">real Google</button>
+      <button type="button" class="sample" data-url="http://paypal.com@secure-verify-account.xyz/login">the @ trick</button>
+      <button type="button" class="sample" data-url="https://google.com.account-verify.top/signin">brand in subdomain</button>
+      <button type="button" class="sample" data-url="http://192.168.4.21/bank/login.php">IP address host</button>
+      <button type="button" class="sample" data-url="https://xn--pypal-4ve.com">punycode lookalike</button>
+      <button type="button" class="sample" data-url="https://g00gle-secure-login.click/verify">typosquat</button>
+    </div>
+    <p id="urlError" class="error" role="alert"></p>
+
+    <div id="result" hidden>
+      <div class="verdict-row">
+        <div class="score-box">
+          <span id="scoreNum">0</span>
+          <span class="score-of">risk score / 100</span>
+        </div>
+        <div>
+          <p id="verdictLabel" class="verdict-label"></p>
+          <p id="verdictText" class="note"></p>
+          <p class="note">Real host: <strong id="realHost"></strong></p>
+        </div>
+      </div>
+      <div class="meter" role="progressbar" aria-label="Risk score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="riskMeterWrap">
+        <div id="riskBar"></div>
+      </div>
+      <h3>Red flags found</h3>
+      <ul id="flagList" class="flags"></ul>
+      <h3>Good signs</h3>
+      <ul id="goodList" class="flags"></ul>
+      <h3>How the link breaks down</h3>
+      <table class="parts">
+        <tbody id="partsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="learnHeading">
+    <h2 id="learnHeading">How phishing links fool people</h2>
+    <ul class="learn">
+      <li><strong>The @ trick:</strong> everything before the @ is treated as a username. In paypal.com@evil.example, the real site is evil.example.</li>
+      <li><strong>Brand in the subdomain:</strong> google.com.evil.example belongs to evil.example, not Google. Read the domain from the right.</li>
+      <li><strong>Lookalike letters:</strong> g00gle, paypa1 or a punycode (xn--) domain imitates a trusted brand.</li>
+      <li><strong>Urgency words:</strong> verify, secure, update, suspended and prize in a link are bait to make you act fast.</li>
+      <li><strong>Shorteners:</strong> bit.ly style links hide the real destination until you click.</li>
+    </ul>
+    <p class="note">Safest habit: do not use links from messages for banking or logins. Open the official app, or type the address yourself.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Heuristic, educational checker for learning only. A low score does not prove a link is safe. Never test other people's systems without their permission.</p>
+  <p class="credit">Built by MITHAIGHAR TOUFIQ</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
